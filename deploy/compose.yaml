@@ -1,0 +1,19 @@
+services:
+  xboard:
+    image: ghcr.io/digitalpartty/xboard:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:7001:7001"
+    volumes:
+      - /opt/xboard/.env:/www/.env
+      - /opt/xboard/.docker/.data/:/www/.docker/.data
+      - /opt/xboard/storage/logs:/www/storage/logs
+      - /opt/xboard/storage/theme:/www/storage/theme
+      - /opt/xboard/plugins:/www/plugins
+      - redis-data:/data
+    environment:
+      - RESOURCE_PROFILE=balanced
+      - ENABLE_HORIZON=true
+      - docker=true
+volumes:
+  redis-data:
